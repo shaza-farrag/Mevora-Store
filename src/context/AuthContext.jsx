@@ -1,4 +1,3 @@
-
 import {
   createContext,
   useState,
@@ -38,7 +37,6 @@ export const AuthProvider = ({ children }) => {
     const initializeSession = async () => {
       try {
         const response = await GetMe();
-
         if (isMounted) {
           setUser(response.data.user);
         }
@@ -63,7 +61,9 @@ export const AuthProvider = ({ children }) => {
   const LoginUser = useCallback(async (payload) => {
     const { data } = await Login(payload);
 
-    localStorage.setItem("token", data.token || "");
+    if (data?.token) {
+      localStorage.setItem("token", data.token);
+    }
 
     await fetchSession();
 

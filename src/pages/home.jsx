@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CreditCard, Mail, ShoppingBag, Sparkles, Truck, ShieldCheck, RotateCcw, Headphones } from "lucide-react";
 import { toast } from "react-toastify";
-import Layout from "../components/layout/Layout.jsx";
 import ProductCard from "../components/home/ProductCard.jsx";
 import { GetProducts } from "../api/products.api.jsx";
 import { toProducts } from "../utils/normalize.js";
@@ -47,7 +46,7 @@ function Home() {
   };
 
   return (
-    <Layout>
+    <>
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-indigo-900 via-indigo-700 to-indigo-600 text-white">
         <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
@@ -184,7 +183,7 @@ function Home() {
           </form>
         </div>
       </section>
-    </Layout>
+    </>
   );
 }
 

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import {
@@ -20,13 +20,30 @@ function Cart() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  async function loadCart() {
+  const loadCart = useCallback(async () => {
     const { data } = await GetMyCart();
     setCart(data);
-  }
+  }, []);
 
   useEffect(() => {
-    loadCart().catch(() => setError("Failed to load your cart"));
+    let isMounted = true;
+
+    const initCart = async () => {
+      try {
+        const { data } = await GetMyCart();
+        if (isMounted) setCart(data);
+      } catch (err) {
+        if (isMounted) {
+          setError(err.response?.data?.message || "Failed to load your cart");
+        }
+      }
+    };
+
+    initCart();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   async function run(request) {

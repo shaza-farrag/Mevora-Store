@@ -71,11 +71,11 @@ export default function ProductCard({
   };
 
   return (
-    <div className="group bg-white rounded-2xl border border-slate-200/80 shadow-xs hover:shadow-md transition-all duration-200 overflow-hidden flex flex-col">
+    <div className="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs hover:shadow-md dark:hover:shadow-slate-950/60 transition-all duration-200 overflow-hidden flex flex-col">
       {/* Image Container */}
       <Link
         to={`/product/${productId}`}
-        className="relative block aspect-square bg-slate-100 overflow-hidden"
+        className="relative block aspect-square bg-slate-100 dark:bg-slate-800/70 overflow-hidden"
       >
         {imageUrl && !imgError ? (
           <img
@@ -88,8 +88,10 @@ export default function ProductCard({
           />
         ) : (
           <div
-            className={`w-full h-full flex flex-col items-center justify-center text-slate-400 bg-slate-100 ${
-              isOutOfStock ? "bg-slate-400/40 text-slate-600" : ""
+            className={`w-full h-full flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 bg-slate-100 dark:bg-slate-800/70 ${
+              isOutOfStock
+                ? "bg-slate-400/40 dark:bg-slate-950/60 text-slate-600 dark:text-slate-400"
+                : ""
             }`}
           >
             <Package className="w-10 h-10 stroke-1.5 mb-1" />
@@ -101,8 +103,8 @@ export default function ProductCard({
 
         {/* Darkened overlay for Out of Stock */}
         {isOutOfStock && (
-          <div className="absolute inset-0 bg-slate-900/35 flex items-center justify-center pointer-events-none">
-            <span className="px-3.5 py-1 rounded-full bg-rose-50 text-rose-600 text-xs font-semibold shadow-sm border border-rose-200/80">
+          <div className="absolute inset-0 bg-slate-900/45 dark:bg-slate-950/65 flex items-center justify-center pointer-events-none">
+            <span className="px-3.5 py-1 rounded-full bg-rose-50 dark:bg-rose-950/90 text-rose-600 dark:text-rose-400 text-xs font-semibold shadow-sm border border-rose-200/80 dark:border-rose-500/30">
               Out of Stock
             </span>
           </div>
@@ -111,12 +113,12 @@ export default function ProductCard({
         {/* Top-left Category & Discount Badges */}
         <div className="absolute top-3 left-3 right-12 flex flex-wrap items-center gap-1.5 pointer-events-none">
           {categoryLabel && (
-            <span className="px-2.5 py-0.5 rounded-full bg-indigo-100/95 text-indigo-700 text-[11px] font-semibold backdrop-blur-xs">
+            <span className="px-2.5 py-0.5 rounded-full bg-indigo-100/95 dark:bg-indigo-950/90 text-indigo-700 dark:text-indigo-300 border border-transparent dark:border-indigo-500/30 text-[11px] font-semibold backdrop-blur-xs">
               {categoryLabel}
             </span>
           )}
           {hasValidDiscount && discountPercent > 0 && (
-            <span className="px-2 py-0.5 rounded-full bg-rose-100/95 text-rose-600 text-[11px] font-bold backdrop-blur-xs">
+            <span className="px-2 py-0.5 rounded-full bg-rose-100/95 dark:bg-rose-950/90 text-rose-600 dark:text-rose-400 border border-transparent dark:border-rose-500/30 text-[11px] font-bold backdrop-blur-xs">
               -{discountPercent}%
             </span>
           )}
@@ -130,15 +132,17 @@ export default function ProductCard({
           aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}
           className={`absolute top-2.5 right-2.5 w-8 h-8 rounded-full flex items-center justify-center transition-all shadow-xs cursor-pointer ${
             isWishlisted
-              ? "bg-white text-rose-500 hover:bg-rose-50"
-              : "bg-white/85 text-slate-500 hover:text-rose-500 hover:bg-white"
+              ? "bg-white dark:bg-slate-900 text-rose-500 hover:bg-rose-50 dark:hover:bg-slate-800"
+              : "bg-white/85 dark:bg-slate-900/85 text-slate-500 dark:text-slate-300 hover:text-rose-500 dark:hover:text-rose-400 hover:bg-white dark:hover:bg-slate-900"
           }`}
         >
           {togglingWish ? (
-            <Loader2 className="w-4 h-4 animate-spin text-slate-400" />
+            <Loader2 className="w-4 h-4 animate-spin text-slate-400 dark:text-slate-500" />
           ) : (
             <Heart
-              className={`w-4 h-4 ${isWishlisted ? "fill-rose-500 text-rose-500" : ""}`}
+              className={`w-4 h-4 ${
+                isWishlisted ? "fill-rose-500 text-rose-500" : ""
+              }`}
             />
           )}
         </button>
@@ -149,7 +153,7 @@ export default function ProductCard({
         <div className="space-y-1.5">
           <Link
             to={`/product/${productId}`}
-            className="block font-semibold text-sm text-slate-800 hover:text-indigo-600 transition-colors line-clamp-1"
+            className="block font-semibold text-sm text-slate-800 dark:text-slate-100 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors line-clamp-1"
             title={product.name}
           >
             {product.name}
@@ -166,20 +170,20 @@ export default function ProductCard({
                     className={`w-3.5 h-3.5 ${
                       filled
                         ? "fill-amber-400 text-amber-400"
-                        : "fill-slate-200 text-slate-200"
+                        : "fill-slate-200 text-slate-200 dark:fill-slate-700 dark:text-slate-700"
                     }`}
                   />
                 );
               })}
             </div>
-            <span className="text-xs text-slate-400 ml-0.5">
+            <span className="text-xs text-slate-400 dark:text-slate-500 ml-0.5">
               ({numReviews})
             </span>
           </div>
 
           {/* Price */}
           <div className="flex items-baseline gap-2 pt-0.5 flex-wrap">
-            <span className="text-base font-bold text-indigo-600">
+            <span className="text-base font-bold text-indigo-600 dark:text-indigo-400">
               EGP{" "}
               {displayPrice.toLocaleString(undefined, {
                 minimumFractionDigits: displayPrice % 1 === 0 ? 0 : 2,
@@ -187,7 +191,7 @@ export default function ProductCard({
               })}
             </span>
             {hasValidDiscount && (
-              <span className="text-xs text-slate-400 line-through">
+              <span className="text-xs text-slate-400 dark:text-slate-500 line-through">
                 EGP{" "}
                 {price.toLocaleString(undefined, {
                   minimumFractionDigits: price % 1 === 0 ? 0 : 2,
@@ -205,7 +209,7 @@ export default function ProductCard({
           disabled={isOutOfStock || addingCart}
           className={`w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all ${
             isOutOfStock
-              ? "bg-slate-100 text-slate-400 cursor-not-allowed"
+              ? "bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed"
               : "bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white shadow-xs cursor-pointer"
           }`}
         >

@@ -2,6 +2,7 @@ import { RouterProvider } from "react-router-dom";
 import "react-toastify/dist/ReactToastify.css";
 import router from "./routes/AppRouter";
 import { useTheme } from "./context/useTheme";
+import { ToastContainer } from "react-toastify";
 
 function App() {
   const { theme } = useTheme();

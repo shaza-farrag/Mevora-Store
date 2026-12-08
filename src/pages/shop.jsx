@@ -12,8 +12,6 @@ import {
   X,
 } from "lucide-react";
 
-import Header from "../components/layout/header";
-import Footer from "../components/layout/footer";
 import ProductCard from "../components/shop/ProductCard";
 import ShopSkeleton from "../components/shop/ShopSkeleton";
 import { GetProducts, SearchProducts } from "../api/products.api";
@@ -368,9 +366,11 @@ export default function Shop() {
     <div className="space-y-6">
       {/* Category Filter */}
       <div>
-        <h3 className="text-sm font-bold text-slate-900 mb-3">Category</h3>
+        <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 mb-3">
+          Category
+        </h3>
         <div className="space-y-2">
-          <label className="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer hover:text-indigo-600 transition-colors">
+          <label className="flex items-center gap-2.5 text-sm text-slate-700 dark:text-slate-300 cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
             <input
               type="radio"
               name="category"
@@ -380,7 +380,7 @@ export default function Shop() {
                 setSelectedCategory("all");
                 setCurrentPage(1);
               }}
-              className="w-4 h-4 accent-indigo-600 cursor-pointer"
+              className="w-4 h-4 accent-indigo-600 dark:accent-indigo-500 cursor-pointer"
             />
             <span>All</span>
           </label>
@@ -388,7 +388,7 @@ export default function Shop() {
           {categories.map((cat) => (
             <label
               key={cat}
-              className="flex items-center gap-2.5 text-sm text-slate-700 cursor-pointer hover:text-indigo-600 transition-colors capitalize"
+              className="flex items-center gap-2.5 text-sm text-slate-700 dark:text-slate-300 cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors capitalize"
             >
               <input
                 type="radio"
@@ -399,7 +399,7 @@ export default function Shop() {
                   setSelectedCategory(cat);
                   setCurrentPage(1);
                 }}
-                className="w-4 h-4 accent-indigo-600 cursor-pointer"
+                className="w-4 h-4 accent-indigo-600 dark:accent-indigo-500 cursor-pointer"
               />
               <span className="truncate">{cat}</span>
             </label>
@@ -409,7 +409,9 @@ export default function Shop() {
 
       {/* Price Range */}
       <div>
-        <h3 className="text-sm font-bold text-slate-900 mb-3">Price Range</h3>
+        <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 mb-3">
+          Price Range
+        </h3>
         <div className="grid grid-cols-2 gap-2.5">
           <input
             type="number"
@@ -420,7 +422,7 @@ export default function Shop() {
               setMinPrice(e.target.value);
               setCurrentPage(1);
             }}
-            className="w-full rounded-xl bg-white border border-slate-200 px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-all"
+            className="w-full rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 dark:focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/15 transition-all"
           />
           <input
             type="number"
@@ -431,24 +433,26 @@ export default function Shop() {
               setMaxPrice(e.target.value);
               setCurrentPage(1);
             }}
-            className="w-full rounded-xl bg-white border border-slate-200 px-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-all"
+            className="w-full rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3 py-2 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:border-indigo-500 dark:focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/15 transition-all"
           />
         </div>
       </div>
 
       {/* Sort By */}
       <div>
-        <h3 className="text-sm font-bold text-slate-900 mb-3">Sort By</h3>
+        <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 mb-3">
+          Sort By
+        </h3>
         <select
           value={sortBy}
           onChange={(e) => {
             setSortBy(e.target.value);
             setCurrentPage(1);
           }}
-          className="w-full rounded-xl bg-white border border-slate-200 px-3 py-2.5 text-sm text-slate-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-all cursor-pointer"
+          className="w-full rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3 py-2.5 text-sm text-slate-700 dark:text-slate-200 focus:outline-none focus:border-indigo-500 dark:focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/15 transition-all cursor-pointer"
         >
           {SORT_OPTIONS.map((opt) => (
-            <option key={opt.value} value={opt.value}>
+            <option key={opt.value} value={opt.value} className="dark:bg-slate-900">
               {opt.label}
             </option>
           ))}
@@ -459,7 +463,7 @@ export default function Shop() {
       <button
         type="button"
         onClick={handleClearFilters}
-        className="w-full py-2.5 px-4 rounded-xl border border-indigo-200 text-indigo-600 hover:bg-indigo-50 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
+        className="w-full py-2.5 px-4 rounded-xl border border-indigo-200 dark:border-indigo-500/30 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-500/10 text-xs sm:text-sm font-semibold transition-colors cursor-pointer"
       >
         Clear All Filters
       </button>
@@ -467,8 +471,7 @@ export default function Shop() {
   );
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#f8fafc] text-slate-900">
-      <Header />
+    <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors duration-300">
 
       <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         {loading ? (
@@ -478,20 +481,20 @@ export default function Shop() {
             {/* Search Bar + Mobile Filter Toggle */}
             <div className="flex items-center gap-3">
               <div className="relative flex-1">
-                <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-slate-400 dark:text-slate-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search products..."
-                  className="w-full rounded-2xl bg-white border border-slate-200 pl-11 pr-10 py-3 text-sm text-slate-800 placeholder-slate-400 shadow-2xs focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-all"
+                  className="w-full rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 pl-11 pr-10 py-3 text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 shadow-2xs focus:outline-none focus:border-indigo-500 dark:focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/15 transition-all"
                 />
                 {searchQuery && (
                   <button
                     type="button"
                     onClick={() => setSearchQuery("")}
                     aria-label="Clear search"
-                    className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer"
+                    className="absolute right-3.5 top-1/2 -translate-y-1/2 p-1 rounded-full text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -501,22 +504,24 @@ export default function Shop() {
               <button
                 type="button"
                 onClick={() => setMobileFiltersOpen((prev) => !prev)}
-                className="lg:hidden inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 shadow-2xs cursor-pointer"
+                className="lg:hidden inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/80 shadow-2xs cursor-pointer"
               >
-                <SlidersHorizontal className="w-4 h-4 text-indigo-600" />
+                <SlidersHorizontal className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
                 <span>Filters</span>
               </button>
             </div>
 
             {/* Mobile Collapsible Filters */}
             {mobileFiltersOpen && (
-              <div className="lg:hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-                <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-                  <span className="font-bold text-slate-900">Filters</span>
+              <div className="lg:hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100 dark:border-slate-800">
+                  <span className="font-bold text-slate-900 dark:text-slate-100">
+                    Filters
+                  </span>
                   <button
                     type="button"
                     onClick={() => setMobileFiltersOpen(false)}
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -536,14 +541,16 @@ export default function Shop() {
               <div className="flex-1 w-full space-y-6">
                 {/* Error State */}
                 {error ? (
-                  <div className="bg-white rounded-2xl border border-rose-200 p-10 text-center shadow-xs">
-                    <div className="w-12 h-12 rounded-full bg-rose-50 text-rose-500 flex items-center justify-center mx-auto mb-3">
+                  <div className="bg-white dark:bg-slate-900 rounded-2xl border border-rose-200 dark:border-rose-900/50 p-10 text-center shadow-xs">
+                    <div className="w-12 h-12 rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-500 flex items-center justify-center mx-auto mb-3">
                       <AlertCircle className="w-6 h-6" />
                     </div>
-                    <h2 className="text-lg font-bold text-slate-900 mb-1">
+                    <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-1">
                       Unable to load products
                     </h2>
-                    <p className="text-sm text-slate-500 mb-5">{error}</p>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 mb-5">
+                      {error}
+                    </p>
                     <button
                       type="button"
                       onClick={() => fetchProducts(debouncedSearch)}
@@ -555,14 +562,14 @@ export default function Shop() {
                   </div>
                 ) : paginatedProducts.length === 0 ? (
                   /* Empty State */
-                  <div className="bg-white rounded-2xl border border-slate-200/80 p-12 text-center shadow-2xs">
-                    <div className="w-14 h-14 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4">
+                  <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-12 text-center shadow-2xs">
+                    <div className="w-14 h-14 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 flex items-center justify-center mx-auto mb-4">
                       <PackageX className="w-7 h-7" />
                     </div>
-                    <h2 className="text-lg font-bold text-slate-900 mb-1">
+                    <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 mb-1">
                       No products found
                     </h2>
-                    <p className="text-sm text-slate-500 max-w-sm mx-auto mb-5">
+                    <p className="text-sm text-slate-500 dark:text-slate-400 max-w-sm mx-auto mb-5">
                       {hasActiveFilters
                         ? "We couldn't find any products matching your active filters. Try adjusting or clearing them."
                         : "There are currently no products available in the store."}
@@ -604,7 +611,7 @@ export default function Shop() {
                           onClick={() =>
                             setCurrentPage((p) => Math.max(1, p - 1))
                           }
-                          className="p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                          className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                           aria-label="Previous page"
                         >
                           <ChevronLeft className="w-4 h-4" />
@@ -621,7 +628,7 @@ export default function Shop() {
                               className={`w-9 h-9 rounded-xl text-sm font-semibold transition-all cursor-pointer ${
                                 isCurrent
                                   ? "bg-indigo-600 text-white shadow-xs"
-                                  : "bg-white border border-slate-200 text-slate-700 hover:bg-slate-50"
+                                  : "bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800"
                               }`}
                             >
                               {pageNum}
@@ -635,7 +642,7 @@ export default function Shop() {
                           onClick={() =>
                             setCurrentPage((p) => Math.min(totalPages, p + 1))
                           }
-                          className="p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                          className="p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                           aria-label="Next page"
                         >
                           <ChevronRight className="w-4 h-4" />
@@ -650,7 +657,6 @@ export default function Shop() {
         )}
       </main>
 
-      <Footer />
     </div>
   );
 }
