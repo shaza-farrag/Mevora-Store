@@ -16,14 +16,16 @@ api.interceptors.request.use(
 
 api.interceptors.response.use(
     (response) => response,
-    (error) =>{
-        if(error.response.status === 401){
+    (error) => {
+        // Don't redirect for the session check: guests are allowed on public pages
+        const isSessionCheck = error.config?.url?.includes("/auth/me");
+        if (error.response?.status === 401 && !isSessionCheck) {
             localStorage.removeItem("token");
-            if(!window.location.pathname.startsWith("login")){
-                window.history.replaceState(null,"", "/login");
+            if (!window.location.pathname.startsWith("/login")) {
+                window.history.replaceState(null, "", "/login");
             }
-            return Promise.reject(error);
         }
+        return Promise.reject(error);
     })
 
 export default api;
