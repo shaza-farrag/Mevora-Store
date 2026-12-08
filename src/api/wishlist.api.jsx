@@ -1,6 +1,6 @@
-import axios from "axios";
+import axios from "./axios";
 
-export const AddToWishlist = (payload) => axios.post("/wishlists/add/{productId}", payload);
+export const AddToWishlist = (productId) => axios.post(`/wishlists/add/${productId}`);
 
 export const RemoveFromWishlist = (productId) => axios.delete(`/wishlists/remove/${productId}`);
 
