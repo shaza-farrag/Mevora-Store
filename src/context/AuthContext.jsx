@@ -14,11 +14,26 @@ import {
 
 const AuthContext = createContext(null);
 
+const readLocalUser = () => {
+  try {
+    return JSON.parse(localStorage.getItem("currentUser") || "null");
+  } catch {
+    return null;
+  }
+};
+
 export const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState(() => readLocalUser());
   const [loading, setLoading] = useState(true);
 
   const fetchSession = useCallback(async () => {
+    const localUser = readLocalUser();
+    if (localUser) {
+      setUser(localUser);
+      setLoading(false);
+      return localUser;
+    }
+
     try {
       const response = await GetMe();
       setUser(response.data.user);
@@ -34,7 +49,21 @@ export const AuthProvider = ({ children }) => {
   useEffect(() => {
     let isMounted = true;
 
+    const syncLocal = () => {
+      if (!isMounted) return;
+      setUser(readLocalUser());
+    };
+
     const initializeSession = async () => {
+      const localUser = readLocalUser();
+      if (localUser) {
+        if (isMounted) {
+          setUser(localUser);
+          setLoading(false);
+        }
+        return;
+      }
+
       try {
         const response = await GetMe();
         if (isMounted) {
@@ -52,9 +81,13 @@ export const AuthProvider = ({ children }) => {
     };
 
     initializeSession();
+    window.addEventListener("auth-change", syncLocal);
+    window.addEventListener("storage", syncLocal);
 
     return () => {
       isMounted = false;
+      window.removeEventListener("auth-change", syncLocal);
+      window.removeEventListener("storage", syncLocal);
     };
   }, []);
 
@@ -75,6 +108,7 @@ export const AuthProvider = ({ children }) => {
       await Logout();
     } finally {
       localStorage.removeItem("token");
+      localStorage.removeItem("currentUser");
       setUser(null);
     }
   }, []);
