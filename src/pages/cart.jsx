@@ -1,13 +1,14 @@
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import axios from "axios";
 import { toast } from "react-toastify";
 import {
   GetMyCart,
-  UpdateItemQuantity,
   RemoveItemFromCart,
   ApplyCoupon,
   RemoveCoupon,
 } from "../api/cart.api";
+import { useStore } from "../context/useStore";
 import Spinner from "../components/Spinner";
 import EmptyCart from "../components/cart/EmptyCart";
 import CartItem from "../components/cart/CartItem";
@@ -15,35 +16,19 @@ import CouponBox from "../components/cart/CouponBox";
 import OrderSummary from "../components/cart/OrderSummary";
 
 function Cart() {
+  const { refreshCounts } = useStore();
   const [cart, setCart] = useState(null);
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  const loadCart = useCallback(async () => {
+  async function loadCart() {
     const { data } = await GetMyCart();
     setCart(data);
-  }, []);
+  }
 
   useEffect(() => {
-    let isMounted = true;
-
-    const initCart = async () => {
-      try {
-        const { data } = await GetMyCart();
-        if (isMounted) setCart(data);
-      } catch (err) {
-        if (isMounted) {
-          setError(err.response?.data?.message || "Failed to load your cart");
-        }
-      }
-    };
-
-    initCart();
-
-    return () => {
-      isMounted = false;
-    };
+    loadCart().catch(() => setError("Failed to load your cart"));
   }, []);
 
   async function run(request) {
@@ -51,6 +36,7 @@ function Cart() {
     try {
       const { data } = await request();
       await loadCart();
+      await refreshCounts();
       toast.success(data?.message ?? "Done");
       return true;
     } catch (err) {
@@ -65,23 +51,19 @@ function Cart() {
     e.preventDefault();
     if (!code.trim()) return toast.warning("Please enter a coupon code");
 
-    const applied = await run(() =>
-      ApplyCoupon({ code: code.trim().toUpperCase() })
-    );
+    const applied = await run(() => ApplyCoupon({ code: code.trim().toUpperCase() }));
     if (applied) setCode("");
   }
 
   if (error) return <p className="p-10 text-center text-red-600">{error}</p>;
   if (!cart || busy) return <Spinner />;
 
-  const items = cart.items ?? [];
+  const items = cart.items || [];
   if (items.length === 0) return <EmptyCart />;
 
-  const coupon = cart.coupon;
-  const subtotal = cart.subtotal ?? 0;
-  const discount = cart.discountAmount ?? 0;
-  const tax = Math.round((subtotal - discount) * 0.14);
-  const total = subtotal - discount + tax;
+  const discount = cart.discountAmount || 0;
+  const tax = Math.round(cart.total * 0.14);
+  const total = cart.total + tax;
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 text-slate-800 dark:text-slate-100">
@@ -95,7 +77,9 @@ function Cart() {
                 key={item._id}
                 item={item}
                 onQuantityChange={(quantity) =>
-                  run(() => UpdateItemQuantity({ productId: item.product, quantity }))
+                  run(() =>
+                    axios.patch("/carts/items", { productId: item.product, quantity })
+                  )
                 }
                 onRemove={() => run(() => RemoveItemFromCart(item.product))}
               />
@@ -103,7 +87,7 @@ function Cart() {
           </div>
 
           <CouponBox
-            coupon={coupon}
+            coupon={cart.coupon}
             code={code}
             onCodeChange={setCode}
             onApply={handleApplyCoupon}
@@ -115,7 +99,7 @@ function Cart() {
           </Link>
         </div>
 
-        <OrderSummary cart={{ discount, tax, total }} subtotal={subtotal} />
+        <OrderSummary cart={{ discount, tax, total }} subtotal={cart.subtotal} />
       </div>
     </main>
   );

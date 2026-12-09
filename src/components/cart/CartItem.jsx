@@ -4,13 +4,13 @@ export default function CartItem({ item, onQuantityChange, onRemove }) {
   return (
     <div className="flex gap-4 py-5 first:pt-0 last:pb-0">
       <img
-        src={item.product?.image}
-        alt={item.product?.name}
+        src={item.image}
+        alt={item.name}
         className="h-24 w-24 rounded-lg object-cover"
       />
 
       <div className="flex-1">
-        <h3 className="font-medium">{item.product?.name}</h3>
+        <h3 className="font-medium">{item.name}</h3>
         <p className="font-bold text-indigo-600 dark:text-indigo-400">
            {item.price.toFixed(2)}  EGP
         </p>
