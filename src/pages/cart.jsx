@@ -14,6 +14,29 @@ import CartItem from "../components/cart/CartItem";
 import CouponBox from "../components/cart/CouponBox";
 import OrderSummary from "../components/cart/OrderSummary";
 
+const normalizeCartItem = (item) => {
+  const prod =
+    typeof item.product === "object" && item.product !== null
+      ? item.product
+      : {};
+  const image =
+    item.image ||
+    prod.image ||
+    (Array.isArray(prod.images) && prod.images[0]?.url) ||
+    (Array.isArray(prod.images) && typeof prod.images[0] === "string"
+      ? prod.images[0]
+      : "") ||
+    "";
+
+  return {
+    ...item,
+    productId: prod._id || prod.id || item.product,
+    name: item.name || prod.name || "Product",
+    price: item.price ?? prod.discountPrice ?? prod.price ?? 0,
+    image,
+  };
+};
+
 function Cart() {
   const [cart, setCart] = useState(null);
   const [code, setCode] = useState("");
@@ -89,17 +112,22 @@ function Cart() {
 
       <div className="grid items-start gap-8 lg:grid-cols-3">
         <div className="space-y-8 lg:col-span-2">
-          <div className="divide-y divide-slate-100 dark:divide-slate-700 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-700 dark:bg-slate-800">
-            {items.map((item) => (
-              <CartItem
-                key={item._id}
-                item={item}
-                onQuantityChange={(quantity) =>
-                  run(() => UpdateItemQuantity({ productId: item.product, quantity }))
-                }
-                onRemove={() => run(() => RemoveItemFromCart(item.product))}
-              />
-            ))}
+          <div className="divide-y divide-slate-100 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:divide-slate-700 dark:border-slate-700 dark:bg-slate-800">
+            {items.map((rawItem) => {
+              const item = normalizeCartItem(rawItem);
+              return (
+                <CartItem
+                  key={item._id || item.productId}
+                  item={item}
+                  onQuantityChange={(quantity) =>
+                    run(() =>
+                      UpdateItemQuantity({ productId: item.productId, quantity })
+                    )
+                  }
+                  onRemove={() => run(() => RemoveItemFromCart(item.productId))}
+                />
+              );
+            })}
           </div>
 
           <CouponBox
@@ -110,7 +138,10 @@ function Cart() {
             onRemove={() => run(RemoveCoupon)}
           />
 
-          <Link to="/shop" className="inline-block font-medium text-indigo-600 dark:text-indigo-400">
+          <Link
+            to="/shop"
+            className="inline-block font-medium text-indigo-600 dark:text-indigo-400"
+          >
             ← Continue Shopping
           </Link>
         </div>

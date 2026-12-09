@@ -1,18 +1,21 @@
 import { Trash2 } from "lucide-react";
 
 export default function CartItem({ item, onQuantityChange, onRemove }) {
+  const image = item.image || item.product?.image;
+  const name = item.name || item.product?.name;
+
   return (
     <div className="flex gap-4 py-5 first:pt-0 last:pb-0">
       <img
-        src={item.product?.image}
-        alt={item.product?.name}
-        className="h-24 w-24 rounded-lg object-cover"
+        src={image}
+        alt={name}
+        className="h-24 w-24 rounded-lg bg-slate-100 object-cover dark:bg-slate-700"
       />
 
       <div className="flex-1">
-        <h3 className="font-medium">{item.product?.name}</h3>
+        <h3 className="font-medium">{name}</h3>
         <p className="font-bold text-indigo-600 dark:text-indigo-400">
-           {item.price.toFixed(2)}  EGP
+          {Number(item.price).toFixed(2)} EGP
         </p>
 
         <div className="mt-3 flex items-center gap-3">
@@ -42,7 +45,7 @@ export default function CartItem({ item, onQuantityChange, onRemove }) {
           <Trash2 size={18} />
         </button>
         <span className="font-semibold">
-           {(item.price * item.quantity).toFixed(2)} EGP
+          {(item.price * item.quantity).toFixed(2)} EGP
         </span>
       </div>
     </div>
